@@ -36,6 +36,38 @@ using namespace std;
         solution(maze,ans,0,0,s);
         return ans;
     }
+
+
+//Palidrom partition
+
+     bool ispal(string s){
+        string s2 = s;
+        reverse(s.begin(),s.end());
+        return s==s2;
+    }
+    void check(string s,vector<vector<string>>& ans,vector<string>& partition){
+        if(s.size()==0){
+            ans.push_back(partition);
+            return;
+        }
+        for(int i=0;i<s.size();i++){
+            string part = s.substr(0,i+1);
+            if(ispal(part)){
+                partition.push_back(part);
+                check(s.substr(i+1),ans,partition);
+                partition.pop_back();
+            }
+        }
+    }
+    vector<vector<string>> partition(string s) {
+        vector<string> partition;
+        vector<vector<string>> ans;
+        check(s,ans,partition);
+        return ans;
+    }
+
+    
+
 int main() {
     vector<vector<int>> maze = {{1,0,0,0},{1,1,0,1},{1,1,0,0},{0,1,1,1}};
     vector<string> ans =ratInMaze(maze);
