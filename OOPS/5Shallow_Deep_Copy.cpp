@@ -15,7 +15,8 @@ public:
     float* cgpa;
 
     Student(float c) {
-        cgpa = new float(c);
+        cgpa = new float;       // new keyword is used to allocate dunamic memory in heap (not in stack)
+        *cgpa = c;
     }
 
     // Shallow copy constructor
@@ -33,7 +34,7 @@ public:
     }
 
     // Deep copy constructor
-    StudentDeep(const Student &s) {
+    StudentDeep(Student &s) {
         cgpa = new float;
         *cgpa = *s.cgpa;
     }
